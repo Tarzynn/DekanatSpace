@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.LoginController">
+    <left>
+        <StackPane prefWidth="600" style="-fx-background-color: -pink-muda;">
+           
+            <Group StackPane.alignment="BOTTOM_LEFT">
+                <Group scaleX="0.85" scaleY="0.85">  
+                    <clip>
+                        <Rectangle width="607" height="490"/>
+                    </clip>
+                    <SVGPath style="-fx-fill: -pink-tua;" content="M87.1901 91.9733C58.1745 46.3536 -5.49506 55.6762 -34.0901 74.6845L-50 507.549L159.697 520.772C212.052 536.293 364.411 490.808 504.696 520.771C644.98 550.735 610.035 491.866 579.127 456.324C522.788 391.538 256.2 444.684 256.2 342.984C256.2 241.171 350.355 273.507 316.971 189.304C296.197 136.907 180.244 107.445 98.9444 149.067C100.67 127.509 96.795 107.075 87.1901 91.9733Z"/>
+                </Group>
+            </Group>
+
+            <VBox StackPane.alignment="TOP_LEFT">
+                <padding><Insets top="150" right="100" bottom="50" left="70"/></padding>
+                <Label text="DekanatSpace" styleClass="Logo_login" alignment="CENTER_LEFT">
+                    <VBox.margin><Insets bottom="-20"/></VBox.margin>
+                </Label>
+                <Label text="Selamat datang!" styleClass="Sapaan_datang" wrapText="true"/>
+                <Label text="Masuk untuk meminjam ruang dan laboratorium Dekanat FMIPA Udayana." styleClass="Sapaan_sub" wrapText="true"/>
+            </VBox>
+        </StackPane>
+    </left>
+        
+    <center>
+        <VBox style="-fx-background-color: -putih">
+            <padding><Insets top="130" right="70" bottom="130" left="70"/></padding>
+            <VBox style="-fx-background-color: -pink-muda; -fx-background-radius:30;" VBox.vgrow="ALWAYS" > 
+                <padding><Insets top="50" right="50" bottom="100" left="50"/></padding>
+                <Label text="Masuk" styleClass="Ajakan_judul" maxWidth="Infinity" alignment="CENTER">
+                    <VBox.margin><Insets bottom="50"/></VBox.margin>
+                </Label>
+
+                <VBox spacing="5">
+                    <Label text="NIM / NIP" styleClass="Label_isian"/>
+                    <TextField fx:id="txtNimNip" promptText="Masukkan NIM atau NIP" styleClass="Isian"/>
+                </VBox>
+             
+                <VBox spacing="5">
+                     <padding><Insets top="30"/></padding>
+                    <Label text="Password" styleClass="Label_isian"/>
+                    <PasswordField fx:id="txtPassword" promptText="Masukkan password" styleClass="Isian"/>
+                </VBox>
+
+                <Button text="Masuk" styleClass="Btn_utama" onAction="#masuk">
+                    <VBox.margin><Insets top="70"/></VBox.margin>
+                </Button>
+                <Label fx:id="lblPesan" styleClass="Pesan, Pesan_peringatan" wrapText="true"
+                       maxWidth="Infinity" alignment="CENTER" visible="false" managed="false">
+                    <VBox.margin><Insets top="15"/></VBox.margin>
+                </Label>
+
+            </VBox>
+        </VBox>
+
+    </center>
+
+</BorderPane>

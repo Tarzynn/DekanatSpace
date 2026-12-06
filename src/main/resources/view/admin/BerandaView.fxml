@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<ScrollPane fitToWidth="true" styleClass="Konten_scroll"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.admin.BerandaController">
+    <VBox spacing="30">
+        <padding><Insets top="50" right="50" bottom="50" left="50"/></padding>
+
+        <VBox spacing="5">
+            <Label text="Halo, Admin!" styleClass="Sapaan"/>
+            <Label fx:id="lblTanggal" styleClass="Tanggal"/>
+        </VBox>
+
+        <HBox styleClass="Kotak_ajakan" prefHeight="130">
+            <VBox spacing="5" alignment="CENTER_LEFT">
+                <Label fx:id="lblBannerTitle" styleClass="Ajakan_judul"/>
+                <Label text="Tinjau, lalu setujui atau tolak di halaman Verifikasi." styleClass="Ajakan_sub"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <VBox alignment="CENTER_LEFT">
+                <Button fx:id="btnBukaVerifikasi" text="Buka verifikasi" styleClass="Btn_utama"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="20" maxWidth="Infinity">
+            <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_info">
+                <Label fx:id="lblCountRuangan" text="0" styleClass="Status_angka"/>
+                <Label text="Ruangan" styleClass="Status_teks"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_menunggu">
+                <Label fx:id="lblCountMenunggu" text="0" styleClass="Status_angka"/>
+                <Label text="Menunggu" styleClass="Status_teks"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_disetujui">
+                <Label fx:id="lblCountDisetujui" text="0" styleClass="Status_angka"/>
+                <Label text="Disetujui" styleClass="Status_teks"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_netral">
+                <Label fx:id="lblCountPengguna" text="0" styleClass="Status_angka"/>
+                <Label text="Pengguna" styleClass="Status_teks"/>
+            </VBox>
+        </HBox>
+
+        <VBox spacing="10" styleClass="Kotak_peminjamanterbaru">
+            <HBox styleClass="Kotak_judulbagian">
+                <Label text="Aktivitas terbaru" styleClass="Judul_bagian"/>
+            </HBox>
+            <VBox fx:id="listAktivitasContainer" styleClass="Daftar_kartu"/>
+            <HBox alignment="CENTER_RIGHT">
+                <VBox.margin><Insets top="20" bottom="20" right="20"/></VBox.margin>
+                <Button fx:id="btnLihatSelengkapnya" text="Lihat selengkapnya" styleClass="Btn_utama"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

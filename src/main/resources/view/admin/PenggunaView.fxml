@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.shape.*?>
+
+<ScrollPane fitToWidth="true" fitToHeight="true" styleClass="Konten_scroll"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.admin.PenggunaController">
+    <VBox spacing="30">
+        <padding><Insets top="50" right="50" bottom="50" left="50"/></padding>
+
+        <VBox spacing="5">
+            <Label text="Data Pengguna" styleClass="Judul_halaman"/>
+            <Label text="Kelola data mahasiswa, dosen, dan staf yang boleh meminjam ruangan." styleClass="Sub_halaman" wrapText="true"/>
+        </VBox>
+
+        <HBox spacing="20" maxWidth="Infinity">
+            <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_info">
+                <Label fx:id="totalPenggunaLabel" text="0" styleClass="Status_angka"/>
+                <Label text="Total pengguna" styleClass="Status_teks"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_disetujui">
+                <Label fx:id="jumlahMahasiswaLabel" text="0" styleClass="Status_angka"/>
+                <Label text="Mahasiswa" styleClass="Status_teks"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_menunggu">
+                <Label fx:id="jumlahDosenLabel" text="0" styleClass="Status_angka"/>
+                <Label text="Dosen" styleClass="Status_teks"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_netral">
+                <Label fx:id="jumlahStaffLabel" text="0" styleClass="Status_angka"/>
+                <Label text="Staff" styleClass="Status_teks"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <StackPane HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                <TextField fx:id="cariPenggunaField" promptText="Cari NIM/NIP, nama, atau email..." styleClass="Isian_form, Isian_cari"/>
+                <SVGPath content="M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15Z M21 21l-5.2-5.2" styleClass="Ikon_cari"
+                         mouseTransparent="true" StackPane.alignment="CENTER_LEFT">
+                    <StackPane.margin><Insets left="14"/></StackPane.margin>
+                </SVGPath>
+            </StackPane>
+            <ComboBox fx:id="filterRole" promptText="Semua peran" styleClass="Pilihan_pink, Pilihan_tanpa_garis" prefWidth="190" minWidth="-Infinity"/>
+            <Button text="+ Tambah pengguna" onAction="#tambahPengguna" styleClass="Btn_utama" minWidth="-Infinity"/>
+        </HBox>
+
+        <VBox styleClass="Kotak_peminjamanterbaru" VBox.vgrow="ALWAYS">
+            <HBox styleClass="Kotak_judulbagian" alignment="CENTER_LEFT">
+                <Label text="Daftar pengguna" styleClass="Judul_bagian"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="jumlahPenggunaLabel" text="0 pengguna terdaftar" styleClass="Meta_putih"/>
+            </HBox>
+            <TableView fx:id="tabelPengguna" styleClass="Tabel_admin" VBox.vgrow="ALWAYS" prefHeight="250" minHeight="250">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="kolomNim" text="NIM / NIP" prefWidth="120" minWidth="120" reorderable="false"/>
+                    <TableColumn fx:id="kolomNama" text="Nama pengguna" prefWidth="180" minWidth="180" reorderable="false"/>
+                    <TableColumn fx:id="kolomEmail" text="Email" prefWidth="230" minWidth="230" reorderable="false"/>
+                    <TableColumn fx:id="kolomRole" text="Peran" prefWidth="110" minWidth="110" reorderable="false"/>
+                    <TableColumn fx:id="kolomStatus" text="Status" prefWidth="110" minWidth="110" reorderable="false"/>
+                    <TableColumn fx:id="kolomAksi" text="Aksi" prefWidth="260" minWidth="260" sortable="false" reorderable="false"/>
+                </columns>
+                <placeholder>
+                    <Label text="Belum ada data pengguna." styleClass="Teks_kosong"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </VBox>
+</ScrollPane>

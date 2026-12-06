@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.peminjam.BerandaController" spacing="20">
+    <padding><Insets top="50" right="50" bottom="50" left="50"/></padding>
+    <VBox spacing="5">
+        <Label fx:id="lblSapaan" styleClass="Sapaan"/>
+        <Label fx:id="labelTanggal" styleClass="Tanggal" />
+    </VBox>
+    <HBox styleClass="Kotak_ajakan" prefHeight="130" >
+        <VBox spacing="5" alignment="CENTER_LEFT">
+            <Label text="Mau pinjam ruangan?" styleClass="Ajakan_judul"/>
+            <Label text="Cek jadwal kosong dulu, lalu ajukan sesuai SKS." styleClass="Ajakan_sub" />
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <VBox spacing="10" alignment="CENTER_LEFT" >
+            <Button text="Lihat jadwal" styleClass="Btn_utama" onAction="#keJadwal"/>
+            <Button text="Ajukan peminjaman" styleClass="Btn_garis" onAction="#keAjukan"/>
+        </VBox>
+    </HBox>
+    <HBox spacing= "20" maxWidth="Infinity"> 
+        <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_menunggu">
+            <Label text= "1" styleClass="Status_angka"/>
+            <Label text= "Menunggu" styleClass="Status_teks"/>
+        </VBox> 
+        <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_disetujui">
+            <Label text= "1" styleClass="Status_angka" />
+            <Label text= "Disetujui" styleClass="Status_teks"/>
+        </VBox> 
+        <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_ditolak" >
+            <Label text= "1" styleClass="Status_angka"/>
+            <Label text= "Ditolak" styleClass="Status_teks"/>
+        </VBox> 
+    </HBox>
+    <VBox spacing="10" styleClass="Kotak_peminjamanterbaru" >
+        <HBox styleClass="Kotak_judulbagian">
+            <Label text="Peminjaman terbaru" styleClass="Judul_bagian"/>
+        </HBox>
+        <VBox fx:id="daftarTerbaru" spacing="0" styleClass="Daftar_kartu"/> 
+        <HBox alignment="CENTER_RIGHT">
+            <VBox.margin><Insets top="20" bottom="20" right="20"/></VBox.margin>
+            <Button text="Lihat selengkapnya" styleClass="Btn_utama" onAction="#keRiwayat"/>
+        </HBox> 
+    </VBox>
+</VBox>

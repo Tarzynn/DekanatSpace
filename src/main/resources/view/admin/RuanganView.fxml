@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.shape.*?>
+
+<ScrollPane fitToWidth="true" fitToHeight="true" styleClass="Konten_scroll"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.admin.RuanganController">
+    <VBox spacing="30">
+        <padding><Insets top="50" right="50" bottom="50" left="50"/></padding>
+
+        <VBox spacing="5">
+            <Label text="Data Ruangan" styleClass="Judul_halaman"/>
+            <Label text="Kelola ruangan dan laboratorium FMIPA Universitas Udayana." styleClass="Sub_halaman" wrapText="true"/>
+        </VBox>
+
+        <HBox spacing="20" maxWidth="Infinity">
+            <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_menunggu">
+                <Label fx:id="totalLabel" text="0" styleClass="Status_angka"/>
+                <Label text="Total ruangan" styleClass="Status_teks"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_disetujui">
+                <Label fx:id="kelasLabel" text="0" styleClass="Status_angka"/>
+                <Label text="Ruang kelas" styleClass="Status_teks"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_ditolak">
+                <Label fx:id="labLabel" text="0" styleClass="Status_angka"/>
+                <Label text="Laboratorium" styleClass="Status_teks"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <StackPane HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                <TextField fx:id="cariField" promptText="Cari nama atau kode ruangan..." styleClass="Isian_form, Isian_cari"/>
+                <SVGPath content="M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15Z M21 21l-5.2-5.2" styleClass="Ikon_cari"
+                         mouseTransparent="true" StackPane.alignment="CENTER_LEFT">
+                    <StackPane.margin><Insets left="14"/></StackPane.margin>
+                </SVGPath>
+            </StackPane>
+            <ComboBox fx:id="lantaiFilter" promptText="Semua lantai" styleClass="Pilihan_pink, Pilihan_tanpa_garis" prefWidth="190" minWidth="-Infinity"/>
+            <ComboBox fx:id="jenisFilter" promptText="Semua jenis" styleClass="Pilihan_pink, Pilihan_tanpa_garis" prefWidth="190" minWidth="-Infinity"/>
+            <Button text="+ Tambah ruangan" onAction="#tambahRuangan" styleClass="Btn_utama" minWidth="-Infinity"/>
+        </HBox>
+
+        <VBox styleClass="Kotak_peminjamanterbaru" VBox.vgrow="ALWAYS">
+            <HBox styleClass="Kotak_judulbagian" alignment="CENTER_LEFT">
+                <Label text="Daftar ruangan" styleClass="Judul_bagian"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="jumlahLabel" text="0 ruangan terdaftar" styleClass="Meta_putih"/>
+            </HBox>
+            <TableView fx:id="ruanganTable" styleClass="Tabel_admin" VBox.vgrow="ALWAYS" prefHeight="250" minHeight="250">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="kodeColumn" text="Kode" prefWidth="90" minWidth="90" reorderable="false"/>
+                    <TableColumn fx:id="namaColumn" text="Nama ruangan" prefWidth="190" minWidth="190" reorderable="false"/>
+                    <TableColumn fx:id="lantaiColumn" text="Lantai" prefWidth="80" minWidth="80" reorderable="false"/>
+                    <TableColumn fx:id="jenisColumn" text="Jenis" prefWidth="140" minWidth="140" reorderable="false"/>
+                    <TableColumn fx:id="kapasitasColumn" text="Kapasitas" prefWidth="110" minWidth="110" reorderable="false"/>
+                    <TableColumn fx:id="fasilitasColumn" text="Fasilitas" prefWidth="220" minWidth="220" reorderable="false"/>
+                    <TableColumn fx:id="aksiColumn" text="Aksi" prefWidth="170" minWidth="170" sortable="false" reorderable="false"/>
+                </columns>
+                <placeholder>
+                    <Label text="Tidak ada data ruangan yang cocok." styleClass="Teks_kosong"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </VBox>
+</ScrollPane>

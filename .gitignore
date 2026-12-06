@@ -1,0 +1,10 @@
+# Folder hasil compile Maven (jangan di-push)
+target/
+
+# File konfigurasi IDE & OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+_backup_sebelum_hapus_komentar.tar.gz

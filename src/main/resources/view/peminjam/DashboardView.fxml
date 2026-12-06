@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.peminjam.DashboardController">
+    <left>
+        <fx:include fx:id="sideBar" source="SideBar.fxml"/>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: -putih;"/>
+    </center>
+</BorderPane>

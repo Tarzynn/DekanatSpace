@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.shape.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.peminjam.JadwalController" fitToWidth="true" styleClass="Konten_scroll">
+<VBox >
+    <padding><Insets top="50" right="50" bottom="50" left="50"/></padding>
+    <Label text="Jadwal ruangan" styleClass="Judul_halaman"></Label>
+    <Label text="Tiap kotak = 1 slot (1 SKS = 50 menit). Pilih durasi, lalu klik kotak kosong sebagai jam mulai." styleClass="Sub_halaman" wrapText="true">
+        <VBox.margin><Insets top="10"/></VBox.margin>
+    </Label>
+
+    <HBox styleClass="Kotak_filter">
+        <VBox.margin><Insets top="40"/></VBox.margin>
+        <HBox spacing="25" alignment="CENTER_LEFT">
+            <Label text="Tanggal" styleClass="Label_filter"/>
+            <StackPane>
+                <DatePicker fx:id="dpTanggal" editable="false" styleClass="Isian_tanggal"/>
+
+                <Group StackPane.alignment="CENTER_RIGHT" mouseTransparent="true">
+                    <StackPane.margin><Insets right="18"/></StackPane.margin>
+                    <Group styleClass="Tanggal_icon_size">
+                        <SVGPath styleClass="Tanggal_icon" opacity="0.2" content="M24.8908 3.69946H2.67168C1.90377 3.69946 1.28125 4.33646 1.28125 5.12224V9.74628C1.28125 10.5321 1.90377 11.1691 2.67168 11.1691H24.8908C25.6587 11.1691 26.2813 10.5321 26.2813 9.74628V5.12224C26.2813 4.33646 25.6587 3.69946 24.8908 3.69946Z"/>
+                        <SVGPath styleClass="Tanggal_icon_stroke" content="M5.45255 3.69946H22.1099C24.4137 3.69946 26.2813 5.61046 26.2813 7.9678V25.0127C26.2813 27.37 24.4137 29.281 22.1099 29.281H5.45255C3.14881 29.281 1.28125 27.37 1.28125 25.0127V7.9678C1.28125 5.61046 3.14881 3.69946 5.45255 3.69946Z"/>
+                        <SVGPath styleClass="Tanggal_icon_stroke" content="M7.78852 1.28125V6.1187M19.8575 1.28125V6.1187M25.6973 11.1553H2.42144"/>
+                        <SVGPath styleClass="Tanggal_icon_dot" content="M7.70499 16.9318C7.70499 17.1205 7.63174 17.3015 7.50136 17.4349C7.37098 17.5683 7.19415 17.6432 7.00977 17.6432C6.82539 17.6432 6.64856 17.5683 6.51818 17.4349C6.3878 17.3015 6.31455 17.1205 6.31455 16.9318C6.31455 16.7432 6.3878 16.5622 6.51818 16.4288C6.64856 16.2954 6.82539 16.2205 7.00977 16.2205C7.19415 16.2205 7.37098 16.2954 7.50136 16.4288C7.63174 16.5622 7.70499 16.7432 7.70499 16.9318ZM7.70499 22.9644C7.70499 23.1531 7.63174 23.3341 7.50136 23.4675C7.37098 23.6009 7.19415 23.6758 7.00977 23.6758C6.82539 23.6758 6.64856 23.6009 6.51818 23.4675C6.3878 23.3341 6.31455 23.1531 6.31455 22.9644C6.31455 22.7758 6.3878 22.5948 6.51818 22.4614C6.64856 22.328 6.82539 22.253 7.00977 22.253C7.19415 22.253 7.37098 22.328 7.50136 22.4614C7.63174 22.5948 7.70499 22.7758 7.70499 22.9644ZM14.4764 16.9318C14.4764 17.1205 14.4032 17.3015 14.2728 17.4349C14.1424 17.5683 13.9656 17.6432 13.7812 17.6432C13.5968 17.6432 13.42 17.5683 13.2896 17.4349C13.1592 17.3015 13.086 17.1205 13.086 16.9318C13.086 16.7432 13.1592 16.5622 13.2896 16.4288C13.42 16.2954 13.5968 16.2205 13.7812 16.2205C13.9656 16.2205 14.1424 16.2954 14.2728 16.4288C14.4032 16.5622 14.4764 16.7432 14.4764 16.9318ZM14.4764 22.9644C14.4764 23.1531 14.4032 23.3341 14.2728 23.4675C14.1424 23.6009 13.9656 23.6758 13.7812 23.6758C13.5968 23.6758 13.42 23.6009 13.2896 23.4675C13.1592 23.3341 13.086 23.1531 13.086 22.9644C13.086 22.7758 13.1592 22.5948 13.2896 22.4614C13.42 22.328 13.5968 22.253 13.7812 22.253C13.9656 22.253 14.1424 22.328 14.2728 22.4614C14.4032 22.5948 14.4764 22.7758 14.4764 22.9644ZM21.2617 16.9318C21.2617 17.1205 21.1885 17.3015 21.0581 17.4349C20.9277 17.5683 20.7509 17.6432 20.5665 17.6432C20.3821 17.6432 20.2053 17.5683 20.0749 17.4349C19.9445 17.3015 19.8713 17.1205 19.8713 16.9318C19.8713 16.7432 19.9445 16.5622 20.0749 16.4288C20.2053 16.2954 20.3821 16.2205 20.5665 16.2205C20.7509 16.2205 20.9277 16.2954 21.0581 16.4288C21.1885 16.5622 21.2617 16.7432 21.2617 16.9318Z"/>
+                    </Group>
+                </Group>
+            </StackPane>
+        </HBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox spacing="25" alignment="CENTER_LEFT">
+            <Label text="Lantai" styleClass="Label_filter"/>
+            <fx:define>
+                <ToggleGroup fx:id="grupLantai"/>
+            </fx:define>
+            <HBox spacing="17" alignment="CENTER">
+                <ToggleButton text="1" toggleGroup="$grupLantai" selected="true" styleClass="Btn_lantai"/>
+                <ToggleButton text="2" toggleGroup="$grupLantai" styleClass="Btn_lantai"/>
+                <ToggleButton text="3" toggleGroup="$grupLantai" styleClass="Btn_lantai"/>
+            </HBox>
+        </HBox>
+    </HBox>
+
+    <GridPane fx:id="gridJadwal" hgap="8" vgap="7">
+        <VBox.margin><Insets top="70"/></VBox.margin>
+        <columnConstraints>
+            <ColumnConstraints minWidth="150" prefWidth="150" maxWidth="150"/>
+        </columnConstraints>
+    </GridPane>
+
+    <HBox spacing="40" alignment="CENTER_LEFT">
+        <VBox.margin><Insets top="70"/></VBox.margin>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Region styleClass="Legenda_kotak, Warna_kosong"/>
+            <Label text="Kosong" styleClass="Legenda_teks"/>
+        </HBox>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Region styleClass="Legenda_kotak, Warna_terisi"/>
+            <Label text="Terisi" styleClass="Legenda_teks"/>
+        </HBox>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Region styleClass="Legenda_kotak, Warna_menunggu"/>
+            <Label text="Menunggu" styleClass="Legenda_teks"/>
+        </HBox>
+    </HBox>
+</VBox>
+</ScrollPane>

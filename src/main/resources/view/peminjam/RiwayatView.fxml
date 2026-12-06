@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.peminjam.RiwayatController" fitToWidth="true" styleClass="Konten_scroll">
+    <VBox spacing="30">
+        <padding><Insets top="50" right="50" bottom="50" left="50"/></padding>
+
+        <VBox spacing="10">
+            <Label text="Riwayat peminjaman" styleClass="Judul_halaman"/>
+            <Label text="Semua peminjaman yang pernah kamu ajukan beserta statusnya." styleClass="Sub_halaman" wrapText="true"/>
+        </VBox>
+
+        <HBox spacing="12">
+            <Button fx:id="btnSemua" text="Semua" styleClass="Btn_filter, Filter_semua, Btn_filter_aktif"/>
+            <Button fx:id="btnMenunggu" text="Menunggu" styleClass="Btn_filter, Filter_menunggu"/>
+            <Button fx:id="btnDisetujui" text="Disetujui" styleClass="Btn_filter, Filter_disetujui"/>
+            <Button fx:id="btnDitolak" text="Ditolak" styleClass="Btn_filter, Filter_ditolak"/>
+            <Button fx:id="btnDibatalkan" text="Dibatalkan" styleClass="Btn_filter, Filter_dibatalkan"/>
+        </HBox>
+
+        <VBox styleClass="Kotak_peminjamanterbaru">
+            <HBox styleClass="Kotak_judulbagian">
+                <Label fx:id="lblJudulDaftar" text="Semua peminjaman" styleClass="Judul_bagian"/>
+            </HBox>
+            <VBox fx:id="daftarRiwayat" styleClass="Daftar_kartu"/>
+            <Region minHeight="10"/>
+        </VBox>
+    </VBox>
+</ScrollPane>
