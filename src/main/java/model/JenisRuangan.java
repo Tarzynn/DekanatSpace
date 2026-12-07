@@ -53,4 +53,7 @@ public class JenisRuangan {
     public String getKeterangan() { 
         return keterangan; 
     }
+    public Set<Integer> getIdKebutuhanDiizinkan() {
+        return idKebutuhanDiizinkan;
+    }
 }

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.shape.*?>
+
+<ScrollPane fitToWidth="true" fitToHeight="true" styleClass="Konten_scroll"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.admin.JenisRuanganController">
+    <VBox spacing="30">
+        <padding><Insets top="50" right="50" bottom="50" left="50"/></padding>
+
+        <VBox spacing="5">
+            <Label text="Jenis Ruangan" styleClass="Judul_halaman"/>
+            <Label text="Kelola jenis ruangan beserta batas peserta, hak pakai, dan kegiatan yang diizinkan." styleClass="Sub_halaman" wrapText="true"/>
+        </VBox>
+
+        <HBox spacing="20" maxWidth="Infinity">
+            <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_menunggu">
+                <Label fx:id="totalLabel" text="0" styleClass="Status_angka"/>
+                <Label text="Total jenis ruangan" styleClass="Status_teks"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_disetujui">
+                <Label fx:id="umumLabel" text="0" styleClass="Status_angka"/>
+                <Label text="Untuk semua peminjam" styleClass="Status_teks"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_ditolak">
+                <Label fx:id="khususLabel" text="0" styleClass="Status_angka"/>
+                <Label text="Khusus dosen &amp; staf" styleClass="Status_teks"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <StackPane HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                <TextField fx:id="cariField" promptText="Cari nama jenis atau kegiatan..." styleClass="Isian_form, Isian_cari"/>
+                <SVGPath content="M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15Z M21 21l-5.2-5.2" styleClass="Ikon_cari"
+                         mouseTransparent="true" StackPane.alignment="CENTER_LEFT">
+                    <StackPane.margin><Insets left="14"/></StackPane.margin>
+                </SVGPath>
+            </StackPane>
+            <Button text="+ Tambah jenis ruangan" onAction="#tambahJenisRuangan" styleClass="Btn_utama" minWidth="-Infinity"/>
+        </HBox>
+
+        <VBox styleClass="Kotak_peminjamanterbaru" VBox.vgrow="ALWAYS">
+            <HBox styleClass="Kotak_judulbagian" alignment="CENTER_LEFT">
+                <Label text="Daftar jenis ruangan" styleClass="Judul_bagian"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="jumlahLabel" text="0 jenis ruangan terdaftar" styleClass="Meta_putih"/>
+            </HBox>
+            <TableView fx:id="jenisTable" styleClass="Tabel_admin" VBox.vgrow="ALWAYS" prefHeight="250" minHeight="250">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="namaColumn" text="Nama jenis" prefWidth="160" minWidth="160" reorderable="false"/>
+                    <TableColumn fx:id="pesertaColumn" text="Peserta" prefWidth="120" minWidth="120" reorderable="false"/>
+                    <TableColumn fx:id="khususColumn" text="Hak pakai" prefWidth="140" minWidth="140" reorderable="false"/>
+                    <TableColumn fx:id="kegiatanColumn" text="Kegiatan diizinkan" prefWidth="220" minWidth="220" reorderable="false"/>
+                    <TableColumn fx:id="keteranganColumn" text="Keterangan" prefWidth="200" minWidth="200" reorderable="false"/>
+                    <TableColumn fx:id="aksiColumn" text="Aksi" prefWidth="170" minWidth="170" sortable="false" reorderable="false"/>
+                </columns>
+                <placeholder>
+                    <Label text="Tidak ada jenis ruangan yang cocok." styleClass="Teks_kosong"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </VBox>
+</ScrollPane>

@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.List;
 
 public class DashboardController {
-    @FXML private HBox menuBeranda, menuVerifikasi, menuDataRuangan, menuDataPengguna, menuLaporan;
+    @FXML private HBox menuBeranda, menuVerifikasi, menuDataRuangan, menuJenisRuangan, menuDataPengguna, menuLaporan;
     @FXML private StackPane contentArea;
 
     @FXML
@@ -32,7 +32,7 @@ public class DashboardController {
     }
 
     private void setActive(HBox aktif) {
-        for (HBox m : List.of(menuBeranda, menuVerifikasi, menuDataRuangan, menuDataPengguna, menuLaporan)) {
+        for (HBox m : List.of(menuBeranda, menuVerifikasi, menuDataRuangan, menuJenisRuangan, menuDataPengguna, menuLaporan)) {
             m.getStyleClass().remove("Navbtn_click");
             if (!m.getStyleClass().contains("Navbtn_base")) m.getStyleClass().add("Navbtn_base");
         }
@@ -78,6 +78,11 @@ public class DashboardController {
     @FXML private void keDataRuangan() {
         setActive(menuDataRuangan);
         loadPage("RuanganView.fxml");
+    }
+
+    @FXML private void keJenisRuangan() {
+        setActive(menuJenisRuangan);
+        loadPage("JenisRuanganView.fxml");
     }
 
     @FXML private void keDataPengguna() {

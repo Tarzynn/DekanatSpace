@@ -3,6 +3,7 @@ package service;
 import java.sql.SQLException;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 
 import dao.JenisKebutuhanDAO;
 import dao.JenisRuanganDAO;
@@ -100,5 +101,68 @@ public class RuanganService {
         if (nama.trim().length() > 50)       throw new IsianTidakValidException("Nama ruangan maksimal 50 karakter.");
         if (fasilitas.trim().length() > 255) throw new IsianTidakValidException("Fasilitas maksimal 255 karakter.");
         if (lantai < 1 || lantai > 3)        throw new IsianTidakValidException("Gedung Dekanat hanya 3 lantai.");
+    }
+
+    public void tambahJenisRuangan(String nama, Integer minPeserta, Integer maksPeserta, boolean khususDosenStaf,
+                                   String keterangan, Set<Integer> idKebutuhan)
+            throws ValidasiException, DatabaseException {
+        validasiJenis(nama, minPeserta, maksPeserta, keterangan, idKebutuhan);
+        try {
+            jenisRuanganDAO.tambah(new JenisRuangan(0, nama.trim(), minPeserta, maksPeserta,
+                    khususDosenStaf, keteranganAtauNull(keterangan), idKebutuhan));
+        } catch (SQLException e) {
+            if (ErrorMySQL.duplikat(e)) {
+                throw new DataDuplikatException("Nama jenis ruangan sudah digunakan.");
+            }
+            throw new DatabaseException("Gagal menyimpan jenis ruangan.", e);
+        }
+    }
+
+    public void ubahJenisRuangan(JenisRuangan lama, String nama, Integer minPeserta, Integer maksPeserta,
+                                 boolean khususDosenStaf, String keterangan, Set<Integer> idKebutuhan)
+            throws ValidasiException, DatabaseException {
+        validasiJenis(nama, minPeserta, maksPeserta, keterangan, idKebutuhan);
+        try {
+            jenisRuanganDAO.ubah(new JenisRuangan(lama.getId(), nama.trim(), minPeserta, maksPeserta,
+                    khususDosenStaf, keteranganAtauNull(keterangan), idKebutuhan));
+        } catch (SQLException e) {
+            if (ErrorMySQL.duplikat(e)) {
+                throw new DataDuplikatException("Nama jenis ruangan sudah digunakan.");
+            }
+            throw new DatabaseException("Gagal memperbarui jenis ruangan.", e);
+        }
+    }
+
+    public void hapusJenisRuangan(JenisRuangan j) throws DataTerpakaiException, DatabaseException {
+        try {
+            jenisRuanganDAO.hapus(j.getId());
+        } catch (SQLException e) {
+            if (ErrorMySQL.dipakaiTabelLain(e)) {
+                throw new DataTerpakaiException(j.getNama()
+                        + " tidak bisa dihapus karena masih dipakai oleh data ruangan.");
+            }
+            throw new DatabaseException("Gagal menghapus jenis ruangan.", e);
+        }
+    }
+
+    private void validasiJenis(String nama, Integer minPeserta, Integer maksPeserta, String keterangan,
+                               Set<Integer> idKebutuhan) throws ValidasiException {
+        if (nama == null || nama.isBlank()) throw new IsianKosongException("Nama jenis ruangan");
+        if (minPeserta == null)             throw new IsianKosongException("Minimal peserta");
+        if (maksPeserta == null)            throw new IsianKosongException("Maksimal peserta");
+        if (idKebutuhan == null || idKebutuhan.isEmpty()) {
+            throw new IsianKosongException("Kegiatan", "Centang minimal satu kegiatan yang diizinkan.");
+        }
+
+        if (nama.trim().length() > 50) throw new IsianTidakValidException("Nama jenis ruangan maksimal 50 karakter.");
+        if (minPeserta < 1)            throw new IsianTidakValidException("Minimal peserta paling sedikit 1 orang.");
+        if (maksPeserta < minPeserta)  throw new IsianTidakValidException("Maksimal peserta tidak boleh kurang dari minimal peserta.");
+        if (keterangan != null && keterangan.trim().length() > 255) {
+            throw new IsianTidakValidException("Keterangan maksimal 255 karakter.");
+        }
+    }
+
+    private String keteranganAtauNull(String keterangan) {
+        return keterangan == null || keterangan.isBlank() ? null : keterangan.trim();
     }
 }
