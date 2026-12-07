@@ -1,7 +1,5 @@
-# Folder hasil compile Maven (jangan di-push)
 target/
 
-# File konfigurasi IDE & OS
 .vscode/
 .idea/
 *.iml
