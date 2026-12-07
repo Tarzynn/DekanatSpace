@@ -24,15 +24,15 @@
     </HBox>
     <HBox spacing= "20" maxWidth="Infinity"> 
         <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_menunggu">
-            <Label text= "1" styleClass="Status_angka"/>
+            <Label fx:id="lblMenunggu" text="0" styleClass="Status_angka"/>
             <Label text= "Menunggu" styleClass="Status_teks"/>
         </VBox> 
         <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_disetujui">
-            <Label text= "1" styleClass="Status_angka" />
+            <Label fx:id="lblDisetujui" text="0" styleClass="Status_angka"/>
             <Label text= "Disetujui" styleClass="Status_teks"/>
         </VBox> 
         <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="Kotak_status, Status_ditolak" >
-            <Label text= "1" styleClass="Status_angka"/>
+            <Label fx:id="lblDitolak" text="0" styleClass="Status_angka"/>
             <Label text= "Ditolak" styleClass="Status_teks"/>
         </VBox> 
     </HBox>

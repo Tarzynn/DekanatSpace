@@ -26,6 +26,9 @@ public class BerandaController {
     private Label lblSapaan, labelTanggal;
 
     @FXML
+    private Label lblMenunggu, lblDisetujui, lblDitolak;
+
+    @FXML
     private VBox daftarTerbaru;
 
     private static final int JUMLAH_TERBARU = 3;
@@ -53,10 +56,18 @@ public class BerandaController {
 
         try {
             tampilkanTerbaru(peminjamanService.riwayat(peminjam.getNimNip(), JUMLAH_TERBARU));
+            tampilkanJumlahStatus(peminjam.getNimNip());
         } catch (DatabaseException e) {
             e.printStackTrace();
             tampilkanTeks(e.getMessage());
         }
+    }
+
+    private void tampilkanJumlahStatus(String nimNip) throws DatabaseException {
+        var jumlah = peminjamanService.jumlahStatus(nimNip);
+        lblMenunggu.setText(String.valueOf(jumlah.menunggu()));
+        lblDisetujui.setText(String.valueOf(jumlah.disetujui()));
+        lblDitolak.setText(String.valueOf(jumlah.ditolak()));
     }
 
     private void tampilkanTerbaru(List<RingkasanPeminjaman> semua) {

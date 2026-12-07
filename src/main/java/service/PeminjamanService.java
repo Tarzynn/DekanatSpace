@@ -51,6 +51,14 @@ public class PeminjamanService {
     private final PeminjamanDAO peminjamanDAO = new PeminjamanDAO();
     private final DetailPeminjamanDAO detailDAO = new DetailPeminjamanDAO();
 
+    public PeminjamanDAO.JumlahStatus jumlahStatus(String nimNip) throws DatabaseException {
+        try {
+            return peminjamanDAO.hitungStatusPeminjam(nimNip);
+        } catch (SQLException e) {
+            throw new DatabaseException("Gagal memuat jumlah status peminjaman dari database.", e);
+        }
+    }
+
     public List<RingkasanPeminjaman> riwayat(String nimNip, int batas) throws DatabaseException {
         List<BarisRiwayat> baris;
         try {

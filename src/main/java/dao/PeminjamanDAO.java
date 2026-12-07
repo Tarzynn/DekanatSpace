@@ -101,6 +101,25 @@ public class PeminjamanDAO {
         }
     }
 
+    public record JumlahStatus(int menunggu, int disetujui, int ditolak) {}
+
+    public JumlahStatus hitungStatusPeminjam(String nimNip) throws SQLException {
+        String sql = "SELECT "
+                   + "SUM(status = 'MENUNGGU') AS menunggu, "
+                   + "SUM(status = 'DISETUJUI') AS disetujui, "
+                   + "SUM(status = 'DITOLAK') AS ditolak "
+                   + "FROM peminjaman WHERE nim_nip = ?";
+        try (Connection conn = KoneksiDB.getKoneksi();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, nimNip);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return new JumlahStatus(rs.getInt("menunggu"), rs.getInt("disetujui"),
+                                        rs.getInt("ditolak"));
+            }
+        }
+    }
+
     public List<Peminjaman> daftarPengajuan(String status, int batas) throws SQLException {
         String sql = "SELECT p.id_peminjaman, p.nim_nip, u.nama AS nama_peminjam, u.peran, "
                    + "k.nama_singkat, p.nama_kegiatan, p.file_surat, p.status, p.catatan_admin, p.diajukan_pada "
